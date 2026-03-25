@@ -7,7 +7,7 @@ set -euo pipefail
 source "$(dirname "$0")/cfg/bak.cfg"
 
 #Ciphertext name
-cName=$(date +"$HOSTNAME-%m-%d.tar.gpg")
+cName=$(date +"%m-%d_$HOSTNAME.gpg")
 
 #Check that config file has been edited
 if [ $lDir = "/path/to/primary/backup/directory/" ]; then
