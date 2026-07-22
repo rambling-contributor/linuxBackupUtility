@@ -4,14 +4,16 @@
 set -euo pipefail
 
 #Source custom variables
-source "$(dirname "$0")/bak.cfg"
+source "$(dirname "$0")/cfg/bak.cfg"
 
 #Ciphertext name
 cName=$(date +"%m-%d_$HOSTNAME.gpg")
 
 #Check that config file has been edited
 if [ $lDir = "/path/to/primary/backup/directory/" ]; then
-	echo 'Configure bak.cfg (replace placeholders)'
+	res='Configure bak.cfg (replace placeholders)'
+	date; echo $res
+	logger $res
 	exit 1
 fi
 
@@ -25,7 +27,9 @@ if sudo tar -zcpC / -T ${bList[@]} | gpg --trust-model always --yes -er $key > "
 	res="Local:️✅ "
 else
 	rm $lDir$cName
-	echo "Local:❌ "
+	res="Local:❌ "
+	date; echo $res
+	logger $res
 	exit 1
 fi
 
@@ -39,4 +43,5 @@ for rpath in ${rDirs[@]}; do
 done
 
 #Log output
-(date; echo $res) | sudo tee -a /var/log/backupUtility.log
+date; echo $res
+logger $res
