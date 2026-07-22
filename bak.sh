@@ -23,7 +23,7 @@ if [ ! -d $lDir ]; then
 fi
 
 #Encrypt, Tar, clean up and exit if failed
-if sudo tar -zcpC / -T ${bList[@]} | gpg --trust-model always --yes -er $key > "$lDir$cName" ; then
+if sudo tar -zcpC / ${bList[@]} | gpg --trust-model always --yes -er $key > "$lDir$cName" ; then
 	res="Local:️✅ "
 else
 	rm $lDir$cName
