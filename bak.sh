@@ -4,7 +4,7 @@
 set -euo pipefail
 
 #Source custom variables
-source "$(dirname "$0")/cfg/bak.cfg"
+source "$(dirname "$0")/bak.cfg"
 
 #Ciphertext name
 cName=$(date +"%m-%d_$HOSTNAME.gpg")
